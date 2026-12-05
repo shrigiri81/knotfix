@@ -1,4 +1,3 @@
-// /frontend/wrangler.jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "knotfix",
@@ -6,5 +5,11 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "knotfix.shrigiri.foo",
+      "custom_domain": true
+    }
+  ]
 }
