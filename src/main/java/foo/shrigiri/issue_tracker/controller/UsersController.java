@@ -5,6 +5,7 @@ import foo.shrigiri.issue_tracker.dto.UpdatePasswordRequest;
 import foo.shrigiri.issue_tracker.model.Users;
 import foo.shrigiri.issue_tracker.service.UsersService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -58,6 +59,13 @@ public class UsersController {
             registeredUser = usersService.register(user);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (DataIntegrityViolationException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("Username or email already exists.");
+        } catch (Exception e) {
+            log.error("Unexpected registration failure", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Registration failed. Please try again.");
         }
         log.info("Successfully registered user: {}", user.getUsername());
         return ResponseEntity.status(HttpStatus.CREATED).body(registeredUser);

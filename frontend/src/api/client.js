@@ -7,6 +7,17 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
+export function getApiErrorMessage(error, fallback = 'Request failed.') {
+  const data = error?.response?.data
+  if (typeof data === 'string' && data.trim()) return data
+  if (data && typeof data === 'object') {
+    if (typeof data.message === 'string' && data.message.trim()) return data.message
+    if (typeof data.error === 'string' && data.error.trim()) return data.error
+  }
+  if (typeof error?.message === 'string' && error.message.trim()) return error.message
+  return fallback
+}
+
 // Recursively ensure any User entity payload (having userId) includes enabled: true
 // so Spring Boot / Jackson never encounters a null for the primitive boolean enabled field
 function ensureUserEnabled(obj) {

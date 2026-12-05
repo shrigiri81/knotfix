@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { apiRegister } from '../api/client'
+import { apiRegister, getApiErrorMessage } from '../api/client'
 
 export default function RegisterPage() {
   const navigate = useNavigate()
@@ -28,7 +28,7 @@ export default function RegisterPage() {
       await apiRegister(form.username, form.email, form.password)
       navigate('/login', { state: { success: 'Account created! Please sign in.' } })
     } catch (err) {
-      setError(err.response?.data || 'Registration failed. Username or email may already exist.')
+      setError(getApiErrorMessage(err, 'Registration failed. Username or email may already exist.'))
     } finally {
       setLoading(false)
     }

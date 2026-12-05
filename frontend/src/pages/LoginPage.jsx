@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { getApiErrorMessage } from '../api/client'
 
 export default function LoginPage() {
   const { login, user } = useAuth()
@@ -21,7 +22,7 @@ export default function LoginPage() {
       await login(form.username, form.password)
       navigate('/')
     } catch (err) {
-      setError(err.response?.data || 'Invalid credentials. Please try again.')
+      setError(getApiErrorMessage(err, 'Invalid credentials. Please try again.'))
     } finally {
       setLoading(false)
     }
