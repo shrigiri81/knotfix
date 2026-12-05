@@ -1,6 +1,7 @@
 package foo.shrigiri.issue_tracker.controller;
 
 import foo.shrigiri.issue_tracker.dto.LoginRequest;
+import foo.shrigiri.issue_tracker.dto.RegisterRequest;
 import foo.shrigiri.issue_tracker.dto.UpdatePasswordRequest;
 import foo.shrigiri.issue_tracker.model.Users;
 import foo.shrigiri.issue_tracker.service.UsersService;
@@ -11,7 +12,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -52,9 +52,15 @@ public class UsersController {
     }
 
     @PostMapping("/api/register")
-    public ResponseEntity<?> register(@RequestBody Users user) {
+    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
         Users registeredUser;
         try {
+            Users user = new Users();
+            user.setUsername(request.username());
+            user.setEmail(request.email());
+            user.setPassword(request.password());
+            user.setEnabled(true);
+
             log.info("Registering new user: {}", user.getUsername());
             registeredUser = usersService.register(user);
         } catch (IllegalArgumentException e) {
@@ -67,7 +73,7 @@ public class UsersController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Registration failed. Please try again.");
         }
-        log.info("Successfully registered user: {}", user.getUsername());
+        log.info("Successfully registered user: {}", registeredUser.getUsername());
         return ResponseEntity.status(HttpStatus.CREATED).body(registeredUser);
     }
 
