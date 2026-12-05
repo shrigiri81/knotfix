@@ -46,6 +46,21 @@ Spring Boot
 PostgreSQL
 ```
 
+## Docker deployment
+
+From the project root:
+
+```bash
+cp .env.example .env
+# Change POSTGRES_PASSWORD in .env
+podman compose up --build -d
+```
+
+Docker can be used instead of Podman: `docker compose up --build -d`.
+The backend is available at `http://localhost:8090` and PostgreSQL data persists in the `postgres_data` volume.
+
+For a production deployment, replace the default credentials and set `POSTGRES_PASSWORD` in the environment or Compose override file.
+
 ## Running locally
 
 ### Backend

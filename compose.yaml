@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-knotfix}
+      POSTGRES_USER: ${POSTGRES_USER:-knotfix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-knotfix}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-knotfix} -d ${POSTGRES_DB:-knotfix}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8090
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-knotfix}
+      DATABASE_USERNAME: ${POSTGRES_USER:-knotfix}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-knotfix}
+    ports:
+      - "8090:8090"
+
+volumes:
+  postgres_data:
