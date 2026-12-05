@@ -2,7 +2,7 @@ import axios from 'axios'
 import { queryClient } from '../queryClient'
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: `${(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')}/api`,
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
 })

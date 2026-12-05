@@ -4,7 +4,16 @@ build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
+# Local environment and secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
 stitch_ui_ux_redesign/**
 stitch_ui_ux_redesign_sidebar/**
 .zip
