@@ -1,6 +1,7 @@
 package foo.shrigiri.issue_tracker.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,4 +28,9 @@ public class Users {
     private String role;
 
     private boolean enabled = true;
+
+    @JsonSetter("enabled")
+    public void setEnabled(Boolean enabled) {
+        this.enabled = enabled == null || enabled;
+    }
 }

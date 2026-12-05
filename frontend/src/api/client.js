@@ -1,8 +1,10 @@
 import axios from 'axios'
 import { queryClient } from '../queryClient'
 
+const apiUrl = (import.meta.env.VITE_API_URL || 'https://knotfix.onrender.com').replace(/\/$/, '')
+
 const api = axios.create({
-  baseURL: `${(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')}/api`,
+  baseURL: `${apiUrl}/api`,
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
 })
